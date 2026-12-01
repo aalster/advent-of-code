@@ -96,12 +96,30 @@ public class Day5 extends AdventDay {
 		}
 
 		@Override
+		@SneakyThrows
 		public void run() {
+			byte[] input = new byte[line.length() + 10];
+			System.arraycopy(line.getBytes(), 0, input, 0, line.length());
+			byte[] hash = new byte[16];
 			while (!Thread.currentThread().isInterrupted()) {
-				byte[] hash = digest.digest((line + index.incrementAndGet()).getBytes());
+				int length = writeDigits(input, line.length(), index.incrementAndGet());
+				digest.update(input, 0, length);
+				digest.digest(hash, 0, hash.length);
 				if (hash[0] == 0 && hash[1] == 0 && (hash[2] & 0b11110000) == 0)
 					goodHashes.add(hex.formatHex(hash));
 			}
+		}
+
+		static int writeDigits(byte[] buffer, int offset, int number) {
+			int digits = 1;
+			for (int n = number; n >= 10; n /= 10)
+				digits++;
+			int end = offset + digits;
+			for (int i = end - 1; i >= offset; i--) {
+				buffer[i] = (byte) ('0' + number % 10);
+				number /= 10;
+			}
+			return end;
 		}
 	}
 }
