@@ -10,7 +10,7 @@ import java.util.Scanner;
 
 public class DayTemplate extends AdventDay {
 	
-	public static void main(String[] args) {
+	static void main() {
 		new DayRunner(new DayTemplate()).runAll();
 	}
 	
