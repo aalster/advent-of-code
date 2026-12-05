@@ -44,10 +44,10 @@ public class Day4 extends AdventDay {
 	
 	int minRepeats(String line) {
 		char[] chars = line.toCharArray();
-		for (int size = 1; size <= chars.length; size++)
+		for (int size = 1; size < chars.length; size++)
 			if (repeats(chars, size))
 				return size;
-		throw new RuntimeException("unreachable");
+		return chars.length;
 	}
 	
 	boolean repeats(char[] line, int size) {

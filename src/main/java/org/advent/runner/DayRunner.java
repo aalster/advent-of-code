@@ -11,7 +11,11 @@ public class DayRunner {
 	private final AdventDay day;
 	
 	public PuzzleResultStats runAll() {
-		return PuzzleResultStats.combineAll(day.expected().stream().map(f -> run(f, 0, false)));
+		return runAll(false);
+	}
+	
+	public PuzzleResultStats runAll(boolean silent) {
+		return PuzzleResultStats.combineAll(day.expected().stream().map(f -> run(f, 0, silent)));
 	}
 	
 	public PuzzleResultStats run(String file) {
@@ -44,7 +48,7 @@ public class DayRunner {
 				.filter(PuzzleRunner::notIgnored)
 				.filter(p -> part == 0 || part == p.part())
 				.map(PuzzleRunner::run)
-				.peek(silent ? r -> {} : r -> System.out.println(title + r.presentation()))
+				.peek(silent ? _ -> {} : r -> System.out.println(title + r.presentation()))
 				.map(r -> part > 0 ? r.propagateError() : r)
 				.map(PuzzleResult::stats));
 	}

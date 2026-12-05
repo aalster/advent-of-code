@@ -9,10 +9,10 @@ import java.util.stream.Stream;
 
 public class YearRunner {
 	
-	public static void main(String[] args) {
+	static void main() {
 //		new YearRunner().runAll();
 //		new YearRunner().runAllHorizontal();
-		new YearRunner().runYear(2025);
+		new YearRunner().runYear(2026);
 //		new YearRunner().runAll("input.txt");
 	}
 	
