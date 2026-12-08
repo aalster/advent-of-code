@@ -59,6 +59,22 @@ public class NumbersAdventUtils {
 		return result;
 	}
 	
+	public static int lcm(int a, int b) {
+		if (a == 0 || b == 0)
+			return 0;
+		
+		int absNumber1 = Math.abs(a);
+		int absNumber2 = Math.abs(b);
+		int absHigherNumber = Math.max(absNumber1, absNumber2);
+		int absLowerNumber = Math.min(absNumber1, absNumber2);
+		
+		int lcm = absHigherNumber;
+		while (lcm % absLowerNumber != 0)
+			lcm += absHigherNumber;
+		
+		return lcm;
+	}
+	
 	public static int gcd(int a, int b) {
 		while (b != 0) {
 			int temp = b;

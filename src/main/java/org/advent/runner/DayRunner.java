@@ -23,7 +23,11 @@ public class DayRunner {
 	}
 	
 	public PuzzleResultStats run(String file, int part) {
-		return run(expected(file), part, false);
+		return run(file, part, false);
+	}
+	
+	public PuzzleResultStats run(String file, int part, boolean silent) {
+		return run(expected(file), part, silent);
 	}
 	
 	public void time(String file, int part, int iterations) {
